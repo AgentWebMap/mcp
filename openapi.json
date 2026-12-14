@@ -7045,6 +7045,10 @@
                     "string",
                     "null"
                   ]
+                },
+                "click_url": {
+                  "type": "string",
+                  "description": "Optional link for a person opening the publisher page. Use url for citations and automated retrieval."
                 }
               },
               "required": [
@@ -7520,6 +7524,10 @@
                     "string",
                     "null"
                   ]
+                },
+                "click_url": {
+                  "type": "string",
+                  "description": "Optional link for a person opening the publisher page. Use url for citations and automated retrieval."
                 }
               },
               "required": [
@@ -7738,6 +7746,10 @@
               "string",
               "null"
             ]
+          },
+          "click_url": {
+            "type": "string",
+            "description": "Optional link for a person opening the publisher page. Use url for citations and automated retrieval."
           }
         },
         "required": [

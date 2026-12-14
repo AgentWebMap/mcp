@@ -13,4 +13,6 @@ The hosted JSON API starts at `https://agentwebmap.com/v1`. Connect MCP clients 
 
 Start with a publisher name or a specific task. Open a returned source URL to check whether the information answers your question. Publisher pages are open on the web. Anonymous API and MCP discovery includes 100 distinct publishers per network per UTC day. A confirmed free account with a named integration includes 5,000 per day across its sessions and credentials. Live checking and owner management have separate access requirements.
 
+Use `sources[].url` for citations and automated reads. When displaying a link someone can open, use `sources[].click_url` if present. If the resolver finds the requested publisher and returns an empty source list, open `read.llms_txt`, follow a relevant link and report any detail the publisher leaves unanswered.
+
 [Full API guide](https://agentwebmap.com/docs) · [OpenAPI specification](../openapi.json) · [Access and error responses](https://agentwebmap.com/docs#limits) · [MCP setup](https://agentwebmap.com/docs#mcp)

@@ -8,4 +8,6 @@ Ownership confirms control of the domain. A current, valid, publication-eligible
 
 The discovery report shows your private scorecard, general Browse position, and weekly Featured appearances when assigned. Profile requests, successful hosted-file deliveries and outbound clicks are different recorded events. A confirmed crawler request shows it accessed the reported directory resource. A citation in an answer requires separate evidence.
 
+To see arrivals recorded by your own Google Analytics, open **Traffic acquisition** and select **Session source / medium**. Look for `agentwebmap.com / referral` and the campaign `directory`. Eligible service and contact links on your profile carry these tags. A session appears when your analytics records a visit through a tagged link.
+
 [Verify your domain](https://agentwebmap.com/verify?from=github) · [Owner workspace](https://agentwebmap.com/manage) · [Verified roster](https://agentwebmap.com/llms-websites.txt) · [Full appendix](https://agentwebmap.com/llms-full.txt)
