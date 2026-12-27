@@ -1,5 +1,9 @@
 # Verify and manage a publisher profile
 
+**Only need to refresh a file?** Sign in with a free account and [resubmit your domain](https://agentwebmap.com/submit). You can do this without proving ownership. For updates after deployment, see [API and MCP refresh instructions](api.md#submit-or-refresh-a-site).
+
+## Verify your domain to manage the profile
+
 1. Sign in to your workspace and open the verification page for a domain you control.
 2. Follow the proof instructions shown for the domain. After publishing the proof, return to the page and check it.
 3. Open the verified website in your workspace. You can edit listing information and the agent-facing summary, review the file check, and request a recheck.

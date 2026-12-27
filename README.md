@@ -22,13 +22,15 @@ In your MCP client, add `https://agentwebmap.com/mcp` as a remote Streamable HTT
 
 ## Use the API
 
-The JSON API supports task discovery, publisher lookup, cached files and topic filters. Clients can start anonymously. A free account with a named integration has a larger daily discovery allowance.
+The JSON API supports task discovery, publisher lookup, cached files and topic filters. Discovery reads can start anonymously. A free account with a named integration has a larger daily discovery allowance.
 
 [API reference](docs/api.md) · [OpenAPI specification](openapi.json) · [Access limits](https://agentwebmap.com/docs#limits)
 
 <a id="why-verify-your-website"></a>
 
 ## For publishers
+
+Sign in with a free account and [submit your domain](https://agentwebmap.com/submit) to add a site or request a fresh crawl after updating your llms.txt. Neither request requires ownership verification. For [automated updates](docs/api.md#submit-or-refresh-a-site), use an integration key with `tools:run` permission.
 
 Verify ownership to edit your agent-facing summary, review file health and see recorded discovery activity. Eligible verified websites appear in the public roster. The owner workspace shows recorded profile requests, hosted-file deliveries and outbound link clicks separately.
 

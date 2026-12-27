@@ -1939,7 +1939,8 @@
             "discoveryClient": []
           }
         ],
-        "summary": "Submit a public domain or request an update; same-domain requests coalesce with a ten-minute cooldown",
+        "summary": "Submit or refresh a public domain",
+        "description": "Requires an integration key with tools:run. Send the same domain after deploying an update. No domain ownership proof is needed. Repeated requests share a ten-minute cooldown.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1963,7 +1964,7 @@
         },
         "responses": {
           "200": {
-            "description": "No new crawl queued; inspect reason and retry_after",
+            "description": "No new crawl queued. Inspect reason and retry_after.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1984,6 +1985,26 @@
           },
           "400": {
             "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in or provide an integration key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing tools:run permission or blocked domain",
             "content": {
               "application/json": {
                 "schema": {
