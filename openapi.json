@@ -3,7 +3,7 @@
   "info": {
     "title": "Agent Web Map API",
     "version": "0.32.9",
-    "description": "Agent Web Map is an llms.txt directory, JSON API and hosted MCP server. AI agents can find publisher documentation by domain or task, inspect source links and file check dates, and explore shared headings. Basic discovery is free without an account or key. Discovery starts with 100 distinct publishers/network/UTC day; a free confirmed account with a named app and purpose receives 5,000/day shared across all keys and browser sessions. On the website, the first 100 results of every directory or category view are open without an account and a free account shows the rest within its daily allowance; publisher pages are public; JSON variants retain machine limits. Enumeration windows cover 250 anonymous or 1,000 registered results per query; bulk needs separate approval. Generator, audits and MCP checks require free registration. Distinct-publisher allowances are enforced before output; other usage counters remain observations. Integration identity uses Authorization: Bearer awm_client_… or X-AgentWebMap-Key, separate from owner keys. Responses are private, no-store. See https://agentwebmap.com/docs#limits. Compact fields are the default; detail=full includes owner metadata. Ownership verification proves identity, not documentation correctness. MCP server: https://agentwebmap.com/mcp",
+    "description": "Agent Web Map is an llms.txt directory, JSON API and hosted MCP server. AI agents can find publisher documentation by domain or task, inspect source links and file check dates, and explore shared headings. Basic discovery is free without an account or key. Discovery starts with 100 distinct publishers/network/UTC day; a free confirmed account with a named app and purpose receives 5,000/day shared across all keys and browser sessions. On the website, the first 100 results of every directory or category view are open without an account and deeper signed-in browsing has a separate allowance of 5,000 publishers per UTC day. Publisher pages are public. JSON variants retain machine limits. Enumeration windows cover 250 anonymous or 1,000 registered results per query; bulk needs separate approval. Live checks, generation, audits, MCP diagnostics, submissions and ownership checks require registered access with tools:run. Distinct-publisher allowances are enforced before output; other usage counters remain observations. Integration identity uses Authorization: Bearer awm_client_… or X-AgentWebMap-Key, separate from owner keys. Responses are private, no-store. See https://agentwebmap.com/docs#limits. Compact fields are the default; detail=full includes owner metadata. Ownership verification confirms domain control. MCP server: https://agentwebmap.com/mcp",
     "contact": {
       "email": "admin@agentwebmap.com"
     }
@@ -1940,7 +1940,7 @@
           }
         ],
         "summary": "Submit or refresh a public domain",
-        "description": "Requires an integration key with tools:run. Send the same domain after deploying an update. No domain ownership proof is needed. Repeated requests share a ten-minute cooldown.",
+        "description": "Requires an integration key with tools:run. Send the same domain after deploying an update. No domain ownership proof is needed. A pending request can return 202 with reason already_queued. Repeated requests share a ten-minute cooldown.",
         "requestBody": {
           "required": true,
           "content": {
@@ -2004,7 +2004,7 @@
             }
           },
           "403": {
-            "description": "Missing tools:run permission or blocked domain",
+            "description": "Missing tools:run permission or blocked access",
             "content": {
               "application/json": {
                 "schema": {
@@ -2120,8 +2120,18 @@
               }
             }
           },
+          "401": {
+            "description": "Bad or missing credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Blocked domain",
+            "description": "Missing tools:run permission or blocked access",
             "content": {
               "application/json": {
                 "schema": {
@@ -2227,7 +2237,7 @@
             }
           },
           "403": {
-            "description": "Blocked domain",
+            "description": "Missing tools:run permission or blocked access",
             "content": {
               "application/json": {
                 "schema": {
@@ -2480,7 +2490,7 @@
     "/v1/sites/{domain}/recrawl": {
       "post": {
         "operationId": "recrawlSite",
-        "summary": "Registered owner: revalidate and update the directory (once per 10 minutes); owner key plus signed-in account or integration credential required",
+        "summary": "Registered owner: revalidate and update the directory (once per 10 minutes); owner key plus signed-in account or integration credential with tools:run required",
         "security": [
           {
             "apiKey": [],
@@ -2521,6 +2531,16 @@
               }
             }
           },
+          "403": {
+            "description": "Missing tools:run permission or blocked access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found",
             "content": {
@@ -2533,6 +2553,16 @@
           },
           "429": {
             "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Publisher temporarily unavailable. Check retry_after_seconds before trying again.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2610,6 +2640,26 @@
           },
           "400": {
             "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bad or missing credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing tools:run permission or blocked access",
             "content": {
               "application/json": {
                 "schema": {
@@ -2743,7 +2793,7 @@
             }
           },
           "403": {
-            "description": "Blocked domain",
+            "description": "Missing tools:run permission or blocked access",
             "content": {
               "application/json": {
                 "schema": {
@@ -2826,7 +2876,7 @@
             }
           },
           "403": {
-            "description": "Blocked domain",
+            "description": "Missing tools:run permission or blocked access",
             "content": {
               "application/json": {
                 "schema": {
@@ -2902,7 +2952,7 @@
             }
           },
           "403": {
-            "description": "Blocked domain",
+            "description": "Missing tools:run permission or blocked access",
             "content": {
               "application/json": {
                 "schema": {
@@ -2999,13 +3049,13 @@
       "apiKey": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Owner API key from /verify"
+        "description": "Domain owner key issued after successful verification"
       },
       "discoveryClient": {
         "type": "apiKey",
         "in": "header",
         "name": "X-AgentWebMap-Key",
-        "description": "Self-service scoped integration key, awm_client_…. Required for generator, audits and MCP checks, and deeper enumeration; basic discovery stays anonymous. Owner keys are separate."
+        "description": "Self-service scoped integration key, awm_client_…. Use tools:run for live file checks, generation, website audits, MCP diagnostics, submission, starting and completing claims, and owner recrawls. Owner recrawls also need the domain owner key in Authorization. Use discovery:read for registered discovery. Basic discovery stays anonymous."
       }
     },
     "schemas": {
