@@ -15,13 +15,13 @@ The hosted JSON API starts at `https://agentwebmap.com/v1`. Connect MCP clients 
 
 Start with a publisher name or a specific task. Open a returned source URL to check whether the information answers your question. Publisher pages are open on the web. Anonymous API and MCP discovery includes 100 distinct publishers per network per UTC day. A confirmed free account with a named integration includes 5,000 per day across its sessions and credentials. Signed-in website browsing beyond the first 100 results uses a separate allowance of 5,000 distinct publishers per UTC day.
 
-Use `discovery:read` for registered discovery. Live file checks, generation, website audits, MCP endpoint checks, submissions and ownership checks require `tools:run`. Pasted-text validation works anonymously. The [tool list](https://agentwebmap.com/docs#mcp) shows the required access for each operation.
+Use `discovery:read` for registered discovery. Live file checks, generation, website audits, MCP endpoint checks, submissions and domain verification checks require `tools:run`. Pasted-text validation works anonymously. The [tool list](https://agentwebmap.com/docs#mcp) shows the required access for each operation.
 
 Use `sources[].url` for citations and automated reads. When displaying a link someone can open, use `sources[].click_url` if present. If the resolver finds the requested publisher and returns an empty source list, open `read.llms_txt`, follow a relevant link and report any detail the publisher leaves unanswered.
 
 ## Submit or refresh a site
 
-Sign in with a free account and [submit your domain](https://agentwebmap.com/submit). If the directory already has an entry, submit the same domain after updating your llms.txt. You can request a fresh crawl without verifying domain ownership. Anonymous searches read stored data and do not request a refresh.
+Sign in with a free account and [submit your domain](https://agentwebmap.com/submit). If the directory already has an entry, submit the same domain after updating your llms.txt. You can request a fresh crawl without verifying your website. Anonymous searches read stored data and do not request a refresh.
 
 - **API** — Send the domain to `POST /v1/sites` with an [integration key](https://agentwebmap.com/workspace/integrations) that has `tools:run` permission. For the deployment helper, store the key as the `AWM_API_KEY` secret in your deployment environment.
 - **MCP** — Call `register_domain` with the same permission through an integration key or MCP sign-in.
@@ -33,7 +33,7 @@ Sign in with a free account and [submit your domain](https://agentwebmap.com/sub
 | `401` | Check that you supplied a valid integration key. |
 | `403` | Check the key’s `tools:run` permission and the error details. |
 
-A queued crawl does not guarantee listing. Track its status in [Your websites](https://agentwebmap.com/workspace/websites). See [deployment instructions](https://agentwebmap.com/docs#submit) and the [owner guide](ownership.md).
+A queued crawl does not guarantee listing. Track its status in [Your websites](https://agentwebmap.com/workspace/websites). See [deployment instructions](https://agentwebmap.com/docs#submit) and the [verification guide](ownership.md).
 
 ## Owner rechecks
 

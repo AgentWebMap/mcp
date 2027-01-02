@@ -30,18 +30,18 @@ The JSON API supports task discovery, publisher lookup, cached files and topic f
 
 ## For publishers
 
-Sign in with a free account and [submit your domain](https://agentwebmap.com/submit) to add a site or request a fresh crawl after updating your llms.txt. Neither request requires ownership verification. For [automated updates](docs/api.md#submit-or-refresh-a-site), use an integration key with `tools:run` permission.
+Sign in with a free account and [submit your domain](https://agentwebmap.com/submit) to add a site or request a fresh crawl after updating your llms.txt. You can do both without verifying your website. For [automated updates](docs/api.md#submit-or-refresh-a-site), use an integration key with `tools:run` permission.
 
-Track the result in [Your websites](https://agentwebmap.com/workspace/websites). Verify ownership to edit your agent-facing summary, review file health and see recorded discovery activity. Eligible verified websites appear in the public roster. The owner workspace shows recorded profile requests, hosted-file deliveries and outbound link clicks separately.
+Track the result in [Your websites](https://agentwebmap.com/workspace/websites). Verify your website to edit your agent-facing summary, review file health and see recorded discovery activity. Eligible verified websites appear in the public roster. The owner workspace shows recorded profile requests, hosted-file deliveries and outbound link clicks separately.
 
-[Verify your website](https://agentwebmap.com/verify?from=github) · [Owner guide](docs/ownership.md) · [Verified websites](https://agentwebmap.com/llms-websites.txt)
+[Verify your website](https://agentwebmap.com/verify?from=github) · [Verification guide](docs/ownership.md) · [Verified websites](https://agentwebmap.com/llms-websites.txt)
 
 <a id="a-workspace-for-people"></a>
 <a id="access-and-source-quality"></a>
 
 ## Explore the directory
 
-The directory shows 50 results per page by default. Search and filter across the index, then select sources on the current page and choose **Use with an agent** to prepare a prompt or a source list. Open [verified publisher profiles](https://agentwebmap.com/llms-txt-examples#verified-publishers) to see examples with confirmed domain ownership.
+The directory shows 50 results per page by default. Search and filter across the index, then select sources on the current page and choose **Use with an agent** to prepare a prompt or a source list. Open [verified publisher profiles](https://agentwebmap.com/llms-txt-examples#verified-publishers) to see examples from publishers who have verified their websites.
 
 The first 100 results of each directory or category view are open. Sign in for the page-size menu or to continue past 100. Deeper website browsing has a separate daily allowance from API and MCP discovery. Individual publisher profiles are public. Connections lets you explore which headings publishers share and open examples.
 
